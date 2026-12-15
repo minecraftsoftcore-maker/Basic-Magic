@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
           java-version: '25'
       - name: Extract project
-        run: unzip -o BasicMagic-0.4.0-Fabric-26.2-SOURCE.zip
+        run: unzip -o BasicMagic-0.4.0-Fabric-26.2-SOURCE-FIX.zip
       - name: Build mod
         working-directory: basic-magic-26.2
         shell: bash
