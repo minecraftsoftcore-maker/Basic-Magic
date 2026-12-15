@@ -23,7 +23,7 @@ jobs:
           java-version: '25'
 
       - name: Extract project
-        run: unzip -o BasicMagic-0.2.0-Fabric-26.2-SOURCE.zip
+        run: unzip -o BasicMagic-0.3.0-Fabric-26.2-SOURCE.zip
 
       - name: Build mod
         working-directory: basic-magic-26.2
