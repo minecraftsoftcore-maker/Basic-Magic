@@ -1,43 +1,40 @@
-
 name: Build Basic Magic
-
 on:
   workflow_dispatch:
   push:
-
 permissions:
   contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Setup Java 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
-
       - name: Extract project
-        run: unzip -o BasicMagic-0.3.0-Fabric-26.2-SOURCE.zip
-
+        run: unzip -o BasicMagic-0.4.0-Fabric-26.2-SOURCE.zip
       - name: Build mod
         working-directory: basic-magic-26.2
-        run: bash build.sh
-
+        shell: bash
+        run: bash build.sh 2>&1 | tee workflow-build-log.txt
       - name: Upload JAR
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: BasicMagic-Fabric-26.2
-          path: basic-magic-26.2/build/libs/*.jar
-
+          path: basic-magic-26.2/build/libs/basic-magic-26.2-0.4.0.jar
+          if-no-files-found: error
       - name: Upload build log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Build-Log
-          path: basic-magic-26.2/build-log.txt
+          path: |
+            basic-magic-26.2/build-log.txt
+            basic-magic-26.2/workflow-build-log.txt
+          if-no-files-found: warn
