@@ -34,3 +34,9 @@ jobs:
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v6
+        with:
+          name: Build-Log
+          path: |
+            basic-magic-26.2/build-log.txt
+            basic-magic-26.2/workflow-build-log.txt
+          if-no-files-found: warn
