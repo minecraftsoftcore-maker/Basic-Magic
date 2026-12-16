@@ -18,16 +18,18 @@ jobs:
           distribution: temurin
           java-version: '25'
       - name: Extract project
-        run: unzip -o BasicMagic-0.4.0-Fabric-26.2-SOURCE-FIX.zip
+        run: unzip -o BasicMagic-0.5.0-Fabric-26.2-SOURCE.zip
       - name: Build mod
         working-directory: basic-magic-26.2
         shell: bash
-        run: bash build.sh 2>&1 | tee workflow-build-log.txt
+        run: |
+          set -o pipefail
+          bash build.sh 2>&1 | tee workflow-build-log.txt
       - name: Upload JAR
         uses: actions/upload-artifact@v6
         with:
           name: BasicMagic-Fabric-26.2
-          path: basic-magic-26.2/build/libs/basic-magic-26.2-0.4.0.jar
+          path: basic-magic-26.2/build/libs/basic-magic-26.2-0.5.0.jar
           if-no-files-found: error
       - name: Upload build log
         if: always()
